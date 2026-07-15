@@ -1,0 +1,10 @@
+.git
+.gitignore
+.env
+.env.*
+target
+.idea
+*.iml
+qa-*.png
+*.zip
+README.md

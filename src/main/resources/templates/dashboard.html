@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: shell(~{::#dashboard-content}, ${pageTitle})}">
+<section id="dashboard-content" class="dashboard-content">
+    <section id="top" class="hero-row">
+        <div>
+            <p class="eyebrow">PREPLINE AI RESUME ANALYZER</p>
+            <h2 class="hero-title">Turn your resume into a<br><span>stronger next step.</span></h2>
+            <p class="hero-copy">Analyze your resume, discover role-fit opportunities, and prepare with a focused interview revision guide.</p>
+        </div>
+        <button id="heroUploadButton" class="primary-button"><span>+</span> Analyze a resume</button>
+    </section>
+
+    <section id="overview" class="metrics-grid" aria-label="Candidate metrics">
+        <article class="metric-card glass-panel"><div class="metric-top"><span class="metric-label">RESUMES ANALYZED</span><span class="metric-icon blue">▤</span></div><strong id="metricResumes" class="metric-value">—</strong><p id="metricResumesNote" class="metric-note">Sign in to track your history</p></article>
+        <article class="metric-card glass-panel"><div class="metric-top"><span class="metric-label">AVERAGE ATS SCORE</span><span class="metric-icon purple">◈</span></div><strong id="metricAts" class="metric-value">—</strong><p class="metric-note"><span class="positive-dot"></span> Your latest analysis updates this</p></article>
+        <article class="metric-card glass-panel"><div class="metric-top"><span class="metric-label">HIRING PROBABILITY</span><span class="metric-icon mint">↗</span></div><strong id="metricProbability" class="metric-value">—</strong><p class="metric-note">Role-fit signal from your resume</p></article>
+        <article class="metric-card glass-panel"><div class="metric-top"><span class="metric-label">PRACTICE ANALYTICS</span><span class="metric-icon orange">◎</span></div><strong id="metricQuiz" class="metric-value">—</strong><p id="metricQuizNote" class="metric-note">Take a resume-based practice set</p></article>
+    </section>
+
+    <section id="upload" class="content-grid upload-grid">
+        <article class="glass-panel upload-card">
+            <div class="section-heading"><div><p class="eyebrow">RESUME INTELLIGENCE</p><h3>Drop your resume for a detailed review</h3></div><span class="status-pill">PDF / DOCX</span></div>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <label id="uploadDropZone" class="drop-zone" for="resumeFile">
+                    <input id="resumeFile" name="resume" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+                    <span class="upload-orb">↥</span>
+                    <span id="fileLabel" class="drop-title">Drag &amp; drop your resume here</span>
+                    <span class="drop-subtitle">or browse files · maximum file size 10MB</span>
+                </label>
+                <div class="field-wrap compact-field"><label for="uploadJobLocation">Preferred job location <span>(used for live job discovery)</span></label><input id="uploadJobLocation" name="jobLocation" maxlength="250" value="Ahmedabad, Gujarat, India and Remote India" placeholder="City, country, or Remote"></div>
+                <div id="uploadProgressWrap" class="progress-wrap hidden"><div class="progress-meta"><span id="progressLabel">Extracting resume text…</span><strong id="progressPercent">0%</strong></div><div class="progress-track"><div id="uploadProgress" class="progress-fill"></div></div></div>
+                <div class="form-row"><p class="form-hint">Your document is processed securely for your account only.</p><button type="submit" class="primary-button" id="uploadSubmit">Run AI analysis <span>→</span></button></div>
+            </form>
+        </article>
+
+    </section>
+
+    <section id="insights" class="content-grid insights-grid">
+        <article class="glass-panel insight-summary">
+            <div class="section-heading"><div><p class="eyebrow">LATEST AI ANALYSIS</p><h3 id="analysisFilename">Your ATS readiness</h3></div><span id="analysisState" class="status-pill">Awaiting resume</span></div>
+            <div class="score-stage">
+                <div class="score-ring"><div class="score-ring-inner"><strong id="analysisAts">—</strong><span>ATS score</span></div></div>
+                <div class="score-copy"><h4 id="analysisHeadline">A focused review starts here.</h4><p id="analysisDescription">Upload a text-based PDF or DOCX and PrepLine will extract its content, check structure, and show practical next moves.</p><div class="probability-line"><span>Hiring probability</span><strong id="analysisProbability">—</strong></div><div class="mini-progress"><i id="probabilityFill"></i></div></div>
+            </div>
+            <div class="resume-selector-row"><label for="resumeSelector">Active resume</label><select id="resumeSelector"><option value="">Upload or select a resume</option></select><button id="deleteResumeButton" class="text-button" type="button">Delete</button></div>
+        </article>
+    </section>
+
+    <section class="glass-panel improvements-panel">
+        <div class="section-heading"><div><p class="eyebrow">SECTION-BY-SECTION PLAN</p><h3>Make the recruiter’s next “yes” easier</h3></div><div class="heading-actions"><button id="viewTextButton" class="secondary-button" type="button">View extracted text</button><button id="downloadUpgradeButton" class="primary-button" type="button">Download upgraded resume <span>↓</span></button></div></div>
+        <div id="suggestionsGrid" class="suggestion-grid">
+            <div class="empty-state">Run an analysis to receive specific summary, experience, skills, and formatting recommendations.</div>
+        </div>
+    </section>
+
+    <section id="jobs" class="glass-panel jobs-panel">
+        <div class="section-heading"><div><p class="eyebrow">LIVE OPPORTUNITY FINDER</p><h3>Current roles matched to your active resume</h3></div><span id="jobsStatus" class="status-pill">Awaiting resume</span></div>
+        <div class="jobs-toolbar"><div class="jobs-location"><label for="jobLocationInput">Search location</label><input id="jobLocationInput" maxlength="250" placeholder="Ahmedabad, India or Remote"></div><button id="refreshJobsButton" class="secondary-button" type="button">Refresh live jobs <span>↻</span></button></div>
+        <p id="jobsMessage" class="jobs-message">Upload a resume and PrepLine will use Cohere career analysis plus JSearch live listings. No placeholder jobs are shown.</p>
+        <div id="jobProfile" class="job-profile hidden"><span class="profile-label">AI CAREER PROFILE</span><strong id="jobMatchedRole">—</strong><span id="jobIndustry">—</span><div id="jobSkills" class="profile-skills"></div></div>
+        <div id="jobsGrid" class="jobs-grid"><div class="empty-state">Your live, resume-specific job matches will appear here after analysis.</div></div>
+    </section>
+
+    <section id="news" class="glass-panel news-panel">
+        <div class="section-heading"><div><p class="eyebrow">KNOWLEDGE PACK</p><h3>Current affairs for your career profile</h3></div><div class="heading-actions"><span id="newsStatus" class="status-pill">Awaiting profile</span><button id="generateNewsButton" type="button" class="secondary-button">Generate Today's News <span>↻</span></button></div></div>
+        <p id="newsMessage" class="jobs-message">PrepLine will use your analysed profession and industry to bring concise current-affairs briefs for knowledge revision.</p>
+        <div id="newsGrid" class="news-grid"><div class="empty-state">Upload a resume to receive highlighted, profile-relevant news summaries.</div></div>
+    </section>
+
+    <section id="practice" class="quiz-cta glass-panel">
+        <div class="quiz-orb">✦</div><div class="quiz-copy"><p class="eyebrow">RESUME-BASED PRACTICE</p><h3>Test the knowledge behind your actual experience.</h3><p>Cohere creates a short MCQ set only from the skills, processes, education, and responsibilities shown in your active resume.</p></div>
+        <div class="quiz-action"><label for="questionCount">Questions</label><select id="questionCount"><option value="5">5 questions</option><option value="8">8 questions</option></select><button id="startQuizButton" class="primary-button" type="button">Start practice <span>→</span></button></div>
+    </section>
+
+    <section id="interview-revision" class="content-grid coach-grid">
+        <article class="glass-panel coach-panel"><div class="section-heading"><div><p class="eyebrow">INTERVIEW PACK</p><h3>One-time interview revision guide</h3></div><span class="status-pill">Cohere AI</span></div><p class="coach-copy">A concise PDF: likely questions, key concepts, evidence to prepare, and a final 15-minute checklist.</p><div class="revision-guide-points"><span>✦ Resume-specific likely questions</span><span>✦ Concepts interviewers may probe</span><span>✦ No invented experience or fake skills</span></div><div class="coach-actions"><button id="downloadRevisionButton" class="primary-button" type="button">Download revision guide PDF <span>↓</span></button></div></article>
+        <article id="applications" class="glass-panel applications-panel"><div class="section-heading"><div><p class="eyebrow">APPLICATION PACK</p><h3>Saved applications</h3></div><span id="applicationCount" class="status-pill">0 saved</span></div><div id="applicationsList" class="applications-list"><div class="empty-state compact">Save a live job card to track applications, interviews, offers, and follow-ups.</div></div></article>
+    </section>
+
+    <section class="recent-section"><div class="section-heading"><div><p class="eyebrow">YOUR LIBRARY</p><h3>Recent resume analyses</h3></div></div><div id="resumeLibrary" class="resume-library"><div class="empty-state">Sign in and upload a resume to build your analysis library.</div></div></section>
+
+    <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle"><div class="modal auth-modal"><button class="modal-close" data-close-modal="authModal" aria-label="Close">×</button><div class="auth-brand"><span class="brand-mark">P</span><span>Prep<span class="text-violet-300">Line</span> AI</span></div><div class="auth-hero"><span class="auth-kicker">YOUR PRIVATE CAREER WORKSPACE</span><h3 id="authModalTitle">Own your next opportunity.</h3><p class="modal-copy">Save resume analysis, role-based news, practice analytics, live jobs, and applications in one secure workspace.</p><div class="auth-benefits"><span>✓ Resume history</span><span>✓ Career news briefs</span><span>✓ Practice analytics</span></div></div><div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login" type="button">Sign in</button><button class="auth-tab" data-auth-tab="register" type="button">Create account</button></div><form id="loginForm" class="auth-form"><label>Email<input id="loginEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input id="loginPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label><button class="primary-button full-button" type="submit">Enter my workspace <span>→</span></button></form><form id="registerForm" class="auth-form hidden"><label>Full name<input id="registerName" type="text" required minlength="2" maxlength="100" autocomplete="name" placeholder="Your name"></label><label>Email<input id="registerEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input id="registerPassword" type="password" required minlength="8" maxlength="100" autocomplete="new-password" placeholder="At least 8 characters"></label><button class="primary-button full-button" type="submit">Create my workspace <span>→</span></button></form><p class="auth-security">Your account session is protected and your workspace restores after refresh.</p></div></div>
+
+    <div id="textModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="textModalTitle"><div class="modal text-modal"><button class="modal-close" data-close-modal="textModal" aria-label="Close">×</button><p class="eyebrow">EXTRACTED RESUME TEXT</p><h3 id="textModalTitle">Parsed content</h3><div id="extractedText" class="extracted-text">No resume selected.</div></div></div>
+    <div id="quizModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle"><div class="modal quiz-modal"><button id="closeQuizButton" class="modal-close" aria-label="Close practice">×</button><div class="quiz-modal-head"><div><p class="eyebrow">RESUME-BASED MCQ</p><h3 id="quizModalTitle">Interview practice</h3></div><span id="quizStep" class="status-pill">Question 1</span></div><div id="quizProgress" class="quiz-progress"><i></i></div><div id="quizContent" class="quiz-content"></div><div class="quiz-navigation"><button id="quizPrevious" class="secondary-button" type="button">← Previous</button><button id="quizNext" class="primary-button" type="button">Next →</button></div></div></div>
+
+</section>
+</html>
