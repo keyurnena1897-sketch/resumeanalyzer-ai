@@ -5,10 +5,7 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE:-prepline}
-      MYSQL_USER: ${MYSQL_USER:-prepline_user}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-    command: --default-authentication-plugin=mysql_native_password
     volumes:
       - prepline_mysql_data:/var/lib/mysql
     healthcheck:
@@ -31,9 +28,10 @@ services:
       - "9090:9090"
     environment:
       PORT: 9090
+      # host = "mysql" (service name above), root user, same password as MySQL container
       DB_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-prepline}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
-      DB_USERNAME: ${MYSQL_USER:-prepline_user}
-      DB_PASSWORD: ${MYSQL_PASSWORD}
+      DB_USERNAME: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       COHERE_API_KEY: ${COHERE_API_KEY}
       RAPIDAPI_KEY: ${RAPIDAPI_KEY}
       GNEWS_API_KEY: ${GNEWS_API_KEY}
